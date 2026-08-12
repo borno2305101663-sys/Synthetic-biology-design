@@ -1,0 +1,687 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Synthetic Biology Designer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =====================================================
+     01. IDLE SCREEN
+===================================================== -->
+
+<section class="screen active" id="idle">
+
+    <div class="side-dots"></div>
+
+    <div class="glow-orb">
+        <span></span>
+    </div>
+
+    <div class="screen-content center">
+
+        <div class="mini-label">
+            SCIENCE MUSEUM • INTERACTIVE EXHIBIT
+        </div>
+
+        <div class="eyebrow">
+            SYNTHETIC BIOLOGY
+        </div>
+
+        <h1>
+            SYNTHETIC<br>
+            BIOLOGY<br>
+            DESIGNER
+        </h1>
+
+        <p class="green-text">
+            CAN YOU MAKE IT GLOW?
+        </p>
+
+        <button class="main-btn" onclick="goTo('welcome')">
+            START EXPERIMENT
+        </button>
+
+    </div>
+
+    <div class="language">
+        🌐 ENGLISH
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     02. WELCOME
+===================================================== -->
+
+<section class="screen" id="welcome">
+
+    <div class="header">
+        <span>01</span>
+        <span>SYNTHETIC BIOLOGY</span>
+    </div>
+
+    <div class="screen-content">
+
+        <div class="eyebrow">WELCOME</div>
+
+        <h2>
+            WELCOME<br>
+            <span>SCIENTIST!</span>
+        </h2>
+
+        <p class="subtext">
+            Explore DNA, make a simple genetic edit,
+            and discover how a glowing protein is created.
+        </p>
+
+        <div class="process-row">
+
+            <div class="process-box">
+                <div class="process-icon">🧬</div>
+                <strong>DNA</strong>
+                <small>GENETIC CODE</small>
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="process-box">
+                <div class="process-icon">✂</div>
+                <strong>GENE EDIT</strong>
+                <small>CRISPR</small>
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="process-box">
+                <div class="process-icon">✦</div>
+                <strong>GLOW</strong>
+                <small>PROTEIN</small>
+            </div>
+
+        </div>
+
+        <div class="info-card">
+            <span>01</span>
+            <p>
+                Design a DNA sequence and create your own
+                glowing protein through a simple interactive experiment.
+            </p>
+        </div>
+
+        <button class="main-btn bottom-btn" onclick="goTo('tutorial')">
+            LET'S GO →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     03. HOW IT WORKS
+===================================================== -->
+
+<section class="screen" id="tutorial">
+
+    <div class="header">
+        <span>02</span>
+        <span>HOW IT WORKS</span>
+    </div>
+
+    <div class="screen-content">
+
+        <div class="eyebrow">QUICK TUTORIAL</div>
+
+        <h2>
+            HOW IT<br>
+            <span>WORKS</span>
+        </h2>
+
+        <div class="tutorial-list">
+
+            <div class="tutorial-item">
+                <div class="number cyan">01</div>
+                <div>
+                    <strong>FIND</strong>
+                    <p>Find the target DNA sequence.</p>
+                </div>
+                <span>⌕</span>
+            </div>
+
+            <div class="tutorial-item">
+                <div class="number purple">02</div>
+                <div>
+                    <strong>CUT</strong>
+                    <p>Make a precise CRISPR cut.</p>
+                </div>
+                <span>✂</span>
+            </div>
+
+            <div class="tutorial-item">
+                <div class="number green">03</div>
+                <div>
+                    <strong>EDIT</strong>
+                    <p>Place the correct gene.</p>
+                </div>
+                <span>＋</span>
+            </div>
+
+            <div class="tutorial-item">
+                <div class="number yellow">04</div>
+                <div>
+                    <strong>TEST</strong>
+                    <p>Run the simulation.</p>
+                </div>
+                <span>◉</span>
+            </div>
+
+        </div>
+
+        <div class="nav-buttons">
+            <button class="secondary-btn" onclick="goTo('mission')">
+                SKIP
+            </button>
+
+            <button class="main-btn" onclick="goTo('mission')">
+                NEXT →
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     04. CHOOSE MISSION
+===================================================== -->
+
+<section class="screen" id="mission">
+
+    <div class="header">
+        <span>03</span>
+        <span>MISSION SELECT</span>
+    </div>
+
+    <div class="screen-content">
+
+        <div class="eyebrow">CHOOSE YOUR</div>
+
+        <h2>
+            MISSION
+        </h2>
+
+        <div class="mission-card selected">
+
+            <div class="mission-top">
+                <span class="mission-number">01</span>
+                <span class="status">BEGINNER</span>
+            </div>
+
+            <div class="mission-icon">🧬</div>
+
+            <h3>GENE BUILDER</h3>
+
+            <p>
+                Build a DNA sequence and create
+                a glowing protein.
+            </p>
+
+            <span class="selected-text">
+                ● SELECTED
+            </span>
+
+        </div>
+
+
+        <div class="mission-card">
+
+            <div class="mission-top">
+                <span class="mission-number">02</span>
+                <span class="status purple-text">EXPLORER</span>
+            </div>
+
+            <div class="mission-icon purple-icon">✂</div>
+
+            <h3>CRISPR EDIT</h3>
+
+            <p>
+                Make a targeted DNA edit using
+                CRISPR technology.
+            </p>
+
+        </div>
+
+        <button class="main-btn bottom-btn" onclick="goTo('puzzle')">
+            START MISSION →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     05. BUILD DNA
+===================================================== -->
+
+<section class="screen" id="puzzle">
+
+    <div class="header">
+        <span>04</span>
+        <span>GENE BUILDER</span>
+    </div>
+
+    <div class="screen-content">
+
+        <div class="eyebrow">MISSION 01</div>
+
+        <h2>
+            BUILD THE<br>
+            <span>DNA</span>
+        </h2>
+
+        <p class="subtext">
+            Select the correct genetic parts
+            to build your sequence.
+        </p>
+
+        <div class="dna-track">
+
+            <div class="dna-slot fixed">
+                <small>01</small>
+                PROMOTER
+            </div>
+
+            <div class="dna-slot" id="slot-gfp">
+                <small>02</small>
+                ?
+            </div>
+
+            <div class="dna-slot" id="slot-extra">
+                <small>03</small>
+                ?
+            </div>
+
+            <div class="dna-slot fixed">
+                <small>04</small>
+                STOP
+            </div>
+
+        </div>
+
+        <div class="gene-options">
+
+            <button onclick="selectGene('GFP')" class="gene-btn green-gene">
+                <span>●</span>
+                GFP GENE
+            </button>
+
+            <button onclick="selectGene('OTHER')" class="gene-btn">
+                <span>●</span>
+                OTHER GENE
+            </button>
+
+            <button onclick="selectGene('STOP')" class="gene-btn">
+                <span>●</span>
+                STOP
+            </button>
+
+        </div>
+
+        <div id="dna-message" class="message">
+            Select GFP GENE to continue
+        </div>
+
+        <button class="main-btn" onclick="checkDNA()">
+            CHECK DNA →
+        </button>
+
+        <button class="hint-btn">
+            💡 HINT
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     06. CRISPR EDITOR
+===================================================== -->
+
+<section class="screen" id="crispr">
+
+    <div class="header">
+        <span>05</span>
+        <span>CRISPR EDITOR</span>
+    </div>
+
+    <div class="screen-content">
+
+        <div class="eyebrow">GENETIC EDITING</div>
+
+        <h2>
+            CRISPR<br>
+            <span>EDITOR</span>
+        </h2>
+
+        <p class="subtext">
+            Select the target sequence and make
+            the correct genetic edit.
+        </p>
+
+        <div class="dna-code">
+
+            <span>ATG</span>
+            <span>GCA</span>
+            <span class="target-sequence">TARGET</span>
+            <span>TGA</span>
+            <span>GFP</span>
+
+        </div>
+
+        <div class="edit-flow">
+
+            <div>
+                <strong>DNA</strong>
+                <small>SEQUENCE</small>
+            </div>
+
+            <span>→</span>
+
+            <div class="active-edit">
+                <strong>CUT</strong>
+                <small>CRISPR</small>
+            </div>
+
+            <span>→</span>
+
+            <div>
+                <strong>INSERT</strong>
+                <small>GFP GENE</small>
+            </div>
+
+        </div>
+
+        <div class="edit-message">
+            TARGET SEQUENCE IDENTIFIED
+        </div>
+
+        <button class="main-btn" onclick="goTo('simulation')">
+            CHECK EDIT →
+        </button>
+
+        <button class="secondary-btn">
+            ↶ UNDO
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     07. SIMULATION
+===================================================== -->
+
+<section class="screen" id="simulation">
+
+    <div class="header">
+        <span>06</span>
+        <span>SIMULATION</span>
+    </div>
+
+    <div class="screen-content center">
+
+        <div class="eyebrow">
+            SYSTEM ANALYSIS
+        </div>
+
+        <h2>
+            RUNNING<br>
+            <span>SIMULATION</span>
+        </h2>
+
+        <div class="simulation-flow">
+
+            <div class="sim-item">DNA</div>
+            <div class="sim-arrow">↓</div>
+            <div class="sim-item">RNA</div>
+            <div class="sim-arrow">↓</div>
+            <div class="sim-item">PROTEIN</div>
+            <div class="sim-arrow">↓</div>
+            <div class="sim-item glowing">GLOWING PROTEIN</div>
+
+        </div>
+
+        <p class="subtext">
+            Testing your genetic design...
+        </p>
+
+        <div class="progress-container">
+            <div class="progress">
+                <div class="progress-value"></div>
+            </div>
+
+            <strong>68%</strong>
+        </div>
+
+        <button class="main-btn" onclick="goTo('success')">
+            VIEW RESULT →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     08. SUCCESS
+===================================================== -->
+
+<section class="screen success-screen" id="success">
+
+    <div class="header">
+        <span>07</span>
+        <span>RESULT</span>
+    </div>
+
+    <div class="screen-content center">
+
+        <div class="big-glow">
+            <span>✦</span>
+        </div>
+
+        <div class="green-text">
+            GENETIC DESIGN COMPLETE
+        </div>
+
+        <h1 class="success-title">
+            SUCCESS!
+        </h1>
+
+        <p class="subtext">
+            Your protein is glowing.
+        </p>
+
+        <div class="glow-result">
+
+            <span>GLOW LEVEL</span>
+
+            <div class="result-line">
+                <div></div>
+            </div>
+
+            <strong>80%</strong>
+
+        </div>
+
+        <div class="result-info">
+            <span>GFP GENE</span>
+            <strong>ACTIVE</strong>
+        </div>
+
+        <div class="nav-buttons">
+
+            <button class="secondary-btn" onclick="goTo('puzzle')">
+                ↻ PLAY AGAIN
+            </button>
+
+            <button class="main-btn" onclick="goTo('learning')">
+                FINISH →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     09. ERROR
+===================================================== -->
+
+<section class="screen" id="error">
+
+    <div class="header">
+        <span>08</span>
+        <span>RESULT</span>
+    </div>
+
+    <div class="screen-content center">
+
+        <div class="error-circle">
+            !
+        </div>
+
+        <div class="red-text">
+            GENETIC DESIGN INCOMPLETE
+        </div>
+
+        <h2>
+            NOT QUITE!
+        </h2>
+
+        <p class="subtext">
+            Your protein didn't glow this time.
+        </p>
+
+        <div class="error-card">
+
+            <strong>💡 HINT</strong>
+
+            <p>
+                Check the GFP gene placement
+                and try the sequence again.
+            </p>
+
+        </div>
+
+        <button class="main-btn" onclick="goTo('puzzle')">
+            ↻ TRY AGAIN
+        </button>
+
+        <button class="secondary-btn">
+            SHOW HINT
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     10. LEARNING
+===================================================== -->
+
+<section class="screen" id="learning">
+
+    <div class="header">
+        <span>10</span>
+        <span>FINAL DISCOVERY</span>
+    </div>
+
+    <div class="screen-content">
+
+        <div class="eyebrow">
+            WHAT DID YOU DISCOVER?
+        </div>
+
+        <h2>
+            DNA → RNA<br>
+            → PROTEIN → <span>GLOW</span>
+        </h2>
+
+        <div class="learning-card">
+
+            <div class="learn-icon">🧬</div>
+
+            <div>
+                <strong>DNA</strong>
+                <p>
+                    Stores genetic information.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="learning-card">
+
+            <div class="learn-icon purple-icon">✂</div>
+
+            <div>
+                <strong>CRISPR</strong>
+                <p>
+                    Helps target specific DNA sequences.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="learning-card">
+
+            <div class="learn-icon green-icon">✦</div>
+
+            <div>
+                <strong>GFP</strong>
+                <p>
+                    Produces green fluorescent protein.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="nav-buttons">
+
+            <button class="secondary-btn" onclick="goTo('puzzle')">
+                ↻ PLAY AGAIN
+            </button>
+
+            <button class="main-btn" onclick="goTo('idle')">
+                FINISH →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

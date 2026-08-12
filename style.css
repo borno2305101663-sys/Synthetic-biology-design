@@ -1,0 +1,1267 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #030b15;
+    --panel: #071523;
+    --panel2: #091b2b;
+    --cyan: #00e5ff;
+    --green: #00ff9d;
+    --purple: #b06cff;
+    --yellow: #ffd35a;
+    --red: #ff4d5e;
+    --text: #f4f9ff;
+    --muted: #8395a8;
+    --border: rgba(0, 229, 255, .25);
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+}
+
+.screen {
+    width: 100vw;
+    height: 100vh;
+    min-height: 700px;
+
+    display: none;
+
+    position: relative;
+    overflow-y: auto;
+
+    background:
+        radial-gradient(
+            circle at 50% 15%,
+            rgba(0, 229, 255, .08),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 80% 90%,
+            rgba(0, 255, 157, .05),
+            transparent 30%
+        ),
+        var(--bg);
+}
+
+.screen.active {
+    display: block;
+}
+
+.screen-content {
+    width: min(900px, 88%);
+    margin: auto;
+    padding: 80px 0 60px;
+}
+
+.screen-content.center {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+/* SIDE DECORATION */
+
+.side-dots {
+    position: absolute;
+    left: 12px;
+    top: 0;
+    width: 4px;
+    height: 100%;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        var(--cyan) 0 3px,
+        transparent 3px 13px
+    );
+
+    opacity: .5;
+}
+
+/* HEADER */
+
+.header {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    top: 28px;
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #7c92a8;
+}
+
+.header span:first-child {
+    color: var(--cyan);
+}
+
+/* TEXT */
+
+.mini-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #71889e;
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(40px, 5vw, 70px);
+    line-height: .98;
+    letter-spacing: -2px;
+    font-weight: 800;
+}
+
+h2 {
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: .98;
+    letter-spacing: -2px;
+    margin-bottom: 25px;
+}
+
+h2 span {
+    color: var(--cyan);
+}
+
+.subtext {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.65;
+    max-width: 680px;
+    margin-bottom: 28px;
+}
+
+.green-text {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 15px 0 25px;
+}
+
+.purple-text {
+    color: var(--purple) !important;
+}
+
+.red-text {
+    color: var(--red);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin: 20px;
+}
+
+/* GLOW */
+
+.glow-orb {
+    width: 110px;
+    height: 110px;
+
+    position: absolute;
+    top: 14%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #fff 0%,
+        var(--green) 15%,
+        rgba(0,255,157,.35) 35%,
+        transparent 70%
+    );
+
+    filter: blur(2px);
+    box-shadow: 0 0 60px rgba(0,255,157,.5);
+}
+
+.big-glow {
+    width: 120px;
+    height: 120px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 50px;
+
+    color: white;
+
+    background: radial-gradient(
+        circle,
+        white 0%,
+        var(--green) 13%,
+        rgba(0,255,157,.3) 35%,
+        transparent 70%
+    );
+
+    box-shadow: 0 0 70px rgba(0,255,157,.55);
+
+    margin-bottom: 25px;
+}
+
+/* BUTTONS */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.main-btn {
+    border: 1px solid var(--cyan);
+
+    background: linear-gradient(
+        90deg,
+        rgba(0,229,255,.15),
+        rgba(0,229,255,.05)
+    );
+
+    color: white;
+
+    min-width: 190px;
+    min-height: 47px;
+
+    padding: 12px 25px;
+
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    transition: .25s;
+}
+
+.main-btn:hover {
+    background: var(--cyan);
+    color: #021019;
+    box-shadow: 0 0 25px rgba(0,229,255,.35);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    min-width: 130px;
+    min-height: 44px;
+
+    padding: 10px 20px;
+
+    border: 1px solid #263d50;
+    border-radius: 7px;
+
+    background: rgba(255,255,255,.025);
+
+    color: #8da1b4;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.secondary-btn:hover {
+    border-color: var(--cyan);
+    color: white;
+}
+
+.bottom-btn {
+    margin-top: 25px;
+}
+
+.nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.hint-btn {
+    border: none;
+    background: transparent;
+    color: #71879a;
+
+    font-size: 9px;
+    margin-top: 12px;
+}
+
+/* LANGUAGE */
+
+.language {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #667d91;
+}
+
+/* PROCESS */
+
+.process-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.process-box {
+    width: 125px;
+    min-height: 100px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    background: rgba(7,21,35,.8);
+}
+
+.process-icon {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.process-box strong {
+    font-size: 10px;
+}
+
+.process-box small {
+    color: #61768a;
+    font-size: 7px;
+    margin-top: 5px;
+}
+
+.arrow {
+    color: var(--cyan);
+    font-size: 18px;
+}
+
+.info-card {
+    display: flex;
+    gap: 15px;
+
+    padding: 16px;
+
+    border: 1px solid rgba(0,229,255,.18);
+    border-radius: 7px;
+
+    background: rgba(0,229,255,.035);
+
+    text-align: left;
+}
+
+.info-card span {
+    color: var(--cyan);
+    font-size: 9px;
+}
+
+.info-card p {
+    color: #75899c;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+/* TUTORIAL */
+
+.tutorial-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 25px 0;
+}
+
+.tutorial-item {
+    display: grid;
+    grid-template-columns: 45px 1fr 40px;
+    align-items: center;
+
+    min-height: 65px;
+
+    padding: 10px 15px;
+
+    border: 1px solid #1d3549;
+    border-radius: 7px;
+
+    background: rgba(255,255,255,.025);
+}
+
+.tutorial-item strong {
+    font-size: 11px;
+}
+
+.tutorial-item p {
+    color: #71869a;
+    font-size: 8px;
+    margin-top: 4px;
+}
+
+.tutorial-item > span {
+    text-align: right;
+    font-size: 16px;
+}
+
+.number {
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.cyan {
+    color: var(--cyan);
+}
+
+.purple {
+    color: var(--purple);
+}
+
+.green {
+    color: var(--green);
+}
+
+.yellow {
+    color: var(--yellow);
+}
+
+/* MISSION */
+
+.mission-card {
+    padding: 18px;
+    min-height: 175px;
+
+    border: 1px solid #193247;
+    border-radius: 8px;
+
+    background: rgba(255,255,255,.025);
+
+    margin-bottom: 10px;
+}
+
+.mission-card.selected {
+    border-color: var(--cyan);
+    box-shadow: inset 0 0 25px rgba(0,229,255,.04);
+}
+
+.mission-top {
+    display: flex;
+    justify-content: space-between;
+}
+
+.mission-number {
+    color: #53697e;
+    font-size: 9px;
+}
+
+.status {
+    color: var(--cyan);
+    font-size: 7px;
+    letter-spacing: 1px;
+}
+
+.mission-icon {
+    color: var(--cyan);
+    font-size: 25px;
+    margin: 18px 0 10px;
+}
+
+.purple-icon {
+    color: var(--purple) !important;
+}
+
+.green-icon {
+    color: var(--green) !important;
+}
+
+.mission-card h3 {
+    font-size: 12px;
+}
+
+.mission-card p {
+    color: #70859a;
+    font-size: 9px;
+    line-height: 1.5;
+    max-width: 550px;
+}
+
+.selected-text {
+    display: inline-block;
+    margin-top: 12px;
+
+    color: var(--cyan);
+
+    font-size: 7px;
+    letter-spacing: 1px;
+}
+
+/* DNA */
+
+.dna-track {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+
+    margin: 25px 0 15px;
+}
+
+.dna-slot {
+    min-height: 70px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px dashed #2c5067;
+    border-radius: 7px;
+
+    color: #63798d;
+
+    font-size: 8px;
+}
+
+.dna-slot small {
+    color: #496276;
+    font-size: 7px;
+    margin-bottom: 7px;
+}
+
+.dna-slot.fixed {
+    border-style: solid;
+    border-color: #1d4259;
+    color: var(--cyan);
+}
+
+.gene-options {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.gene-btn {
+    border: 1px solid #1c3549;
+
+    background: rgba(255,255,255,.025);
+
+    color: #8da0b2;
+
+    padding: 12px 15px;
+
+    border-radius: 6px;
+
+    font-size: 8px;
+}
+
+.gene-btn:hover {
+    border-color: var(--cyan);
+    color: white;
+}
+
+.gene-btn span {
+    margin-right: 6px;
+}
+
+.green-gene {
+    border-color: rgba(0,255,157,.4);
+}
+
+.green-gene span {
+    color: var(--green);
+}
+
+.message {
+    color: #62798d;
+    font-size: 8px;
+    margin: 15px 0;
+}
+
+/* CRISPR */
+
+.dna-code {
+    display: flex;
+    gap: 5px;
+    margin: 25px 0;
+
+    padding: 12px;
+
+    border: 1px solid #193b50;
+    border-radius: 7px;
+
+    background: rgba(0,229,255,.025);
+}
+
+.dna-code span {
+    flex: 1;
+    padding: 12px 5px;
+
+    border: 1px solid #1c3448;
+    border-radius: 4px;
+
+    color: #73889a;
+    font-size: 8px;
+}
+
+.dna-code .target-sequence {
+    color: var(--green);
+    border-color: var(--green);
+}
+
+.edit-flow {
+    display: grid;
+    grid-template-columns: 1fr 35px 1fr 35px 1fr;
+    align-items: center;
+
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.edit-flow > div {
+    padding: 15px 8px;
+
+    border: 1px solid #1c3549;
+    border-radius: 7px;
+
+    background: rgba(255,255,255,.025);
+}
+
+.edit-flow strong {
+    display: block;
+    font-size: 9px;
+}
+
+.edit-flow small {
+    color: #647b8f;
+    font-size: 6px;
+}
+
+.edit-flow > span {
+    color: var(--cyan);
+}
+
+.active-edit {
+    border-color: var(--purple) !important;
+}
+
+.edit-message {
+    padding: 10px;
+
+    border: 1px solid rgba(0,255,157,.25);
+    border-radius: 5px;
+
+    color: var(--green);
+
+    font-size: 7px;
+    letter-spacing: 1px;
+
+    margin-bottom: 15px;
+}
+
+/* SIMULATION */
+
+.simulation-flow {
+    width: 230px;
+    margin: 25px auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.sim-item {
+    width: 150px;
+
+    padding: 12px;
+
+    border: 1px solid #19374b;
+    border-radius: 5px;
+
+    color: #7890a3;
+    font-size: 9px;
+}
+
+.sim-arrow {
+    color: #3d6377;
+    font-size: 10px;
+}
+
+.sim-item.glowing {
+    color: var(--green);
+    border-color: rgba(0,255,157,.5);
+
+    box-shadow: 0 0 20px rgba(0,255,157,.08);
+}
+
+.progress-container {
+    width: min(500px, 90%);
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 10px 0 25px;
+}
+
+.progress-container .progress {
+    flex: 1;
+    height: 5px;
+
+    background: #172b3d;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-value {
+    width: 68%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        var(--cyan),
+        var(--green)
+    );
+}
+
+.progress-container strong {
+    color: var(--green);
+    font-size: 10px;
+}
+
+/* SUCCESS */
+
+.success-title {
+    color: var(--green);
+    text-shadow: 0 0 25px rgba(0,255,157,.25);
+}
+
+.glow-result {
+    width: min(550px, 90%);
+
+    padding: 15px;
+
+    border: 1px solid rgba(0,255,157,.25);
+    border-radius: 7px;
+
+    background: rgba(0,255,157,.025);
+}
+
+.glow-result > span {
+    color: #71899c;
+    font-size: 7px;
+}
+
+.result-line {
+    height: 5px;
+    background: #142b35;
+    margin: 10px 0;
+}
+
+.result-line div {
+    width: 80%;
+    height: 100%;
+    background: var(--green);
+}
+
+.glow-result strong {
+    color: var(--green);
+    font-size: 12px;
+}
+
+.result-info {
+    width: min(550px, 90%);
+
+    display: flex;
+    justify-content: space-between;
+
+    padding: 12px;
+
+    margin: 8px 0;
+
+    border: 1px solid #19364a;
+    border-radius: 6px;
+
+    font-size: 8px;
+}
+
+.result-info span {
+    color: #6c8295;
+}
+
+.result-info strong {
+    color: var(--green);
+}
+
+/* ERROR */
+
+.error-circle {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--red);
+    border-radius: 50%;
+
+    color: var(--red);
+
+    font-size: 25px;
+
+    box-shadow: 0 0 30px rgba(255,77,94,.15);
+}
+
+.error-card {
+    width: min(500px, 90%);
+
+    text-align: left;
+
+    padding: 15px;
+
+    margin: 15px 0;
+
+    border: 1px solid rgba(255,77,94,.2);
+    border-radius: 7px;
+
+    background: rgba(255,77,94,.035);
+}
+
+.error-card strong {
+    color: var(--red);
+    font-size: 9px;
+}
+
+.error-card p {
+    color: #71879a;
+    font-size: 8px;
+    line-height: 1.5;
+    margin-top: 7px;
+}
+
+/* LEARNING */
+
+.learning-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px;
+
+    margin: 8px 0;
+
+    border: 1px solid #1b3449;
+    border-radius: 7px;
+
+    background: rgba(255,255,255,.025);
+}
+
+.learn-icon {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 7px;
+
+    background: rgba(0,229,255,.06);
+
+    font-size: 18px;
+}
+
+.learning-card strong {
+    color: var(--cyan);
+    font-size: 10px;
+}
+
+.learning-card p {
+    color: #71879a;
+    font-size: 8px;
+    margin-top: 5px;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width: 700px) {
+
+    .screen-content {
+        width: 90%;
+        padding-top: 70px;
+    }
+
+    h1 {
+        font-size: 42px;
+    }
+
+    h2 {
+        font-size: 38px;
+    }
+
+    .process-row {
+        transform: scale(.85);
+    }
+
+    .process-box {
+        width: 100px;
+    }
+
+    .arrow {
+        font-size: 14px;
+    }
+
+    .dna-track {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .edit-flow {
+        grid-template-columns: 1fr;
+    }
+
+    .edit-flow > span {
+        transform: rotate(90deg);
+    }
+}
+/* =====================================================
+   FINAL ALIGNMENT FIX
+   Synthetic Biology Designer
+===================================================== */
+
+/* Main content width */
+.screen-content {
+    width: min(760px, 86%);
+    margin: 0 auto;
+    padding: 105px 0 55px;
+}
+
+/* -------------------------
+   CENTER SCREENS
+------------------------- */
+
+#idle .screen-content,
+#simulation .screen-content,
+#success .screen-content,
+#error .screen-content {
+    text-align: center;
+    align-items: center;
+}
+
+/* -------------------------
+   LEFT ALIGNED SCREENS
+------------------------- */
+
+#welcome .screen-content,
+#tutorial .screen-content,
+#mission .screen-content,
+#puzzle .screen-content,
+#crispr .screen-content,
+#learning .screen-content {
+    text-align: left;
+}
+
+/* Headings */
+#welcome h2,
+#tutorial h2,
+#mission h2,
+#puzzle h2,
+#crispr h2,
+#learning h2 {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+/* Paragraph */
+.subtext {
+    max-width: 620px;
+    margin-bottom: 24px;
+}
+
+/* -------------------------
+   WELCOME SCREEN
+------------------------- */
+
+#welcome .process-row {
+    justify-content: flex-start;
+    width: 100%;
+    margin: 28px 0;
+}
+
+#welcome .info-card {
+    width: 100%;
+    max-width: 680px;
+}
+
+#welcome .bottom-btn {
+    display: block;
+    margin: 24px 0 0 auto;
+}
+
+/* -------------------------
+   TUTORIAL
+------------------------- */
+
+#tutorial .tutorial-list {
+    width: 100%;
+    max-width: 700px;
+}
+
+#tutorial .nav-buttons {
+    justify-content: flex-end;
+}
+
+/* -------------------------
+   MISSION
+------------------------- */
+
+#mission .mission-card {
+    width: 100%;
+    max-width: 700px;
+}
+
+#mission .bottom-btn {
+    display: block;
+    margin: 22px 0 0 auto;
+}
+
+/* -------------------------
+   DNA PUZZLE
+------------------------- */
+
+#puzzle .dna-track {
+    width: 100%;
+    max-width: 700px;
+}
+
+#puzzle .gene-options {
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 700px;
+}
+
+#puzzle .message {
+    text-align: left;
+    width: 100%;
+}
+
+#puzzle > .screen-content > .main-btn {
+    display: block;
+    margin: 10px 0 0 auto;
+}
+
+/* -------------------------
+   CRISPR
+------------------------- */
+
+#crispr .dna-code {
+    width: 100%;
+    max-width: 700px;
+}
+
+#crispr .edit-flow {
+    width: 100%;
+    max-width: 700px;
+}
+
+#crispr .edit-message {
+    width: 100%;
+    max-width: 700px;
+    text-align: left;
+}
+
+#crispr > .screen-content > .main-btn {
+    display: block;
+    margin: 12px 0 0 auto;
+}
+
+#crispr > .screen-content > .secondary-btn {
+    display: block;
+    margin: 8px 0 0 auto;
+}
+
+/* -------------------------
+   SIMULATION
+------------------------- */
+
+#simulation .screen-content {
+    justify-content: center;
+    padding-top: 70px;
+}
+
+#simulation h2 {
+    text-align: center;
+}
+
+#simulation .subtext {
+    text-align: center;
+}
+
+#simulation .progress-container {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* -------------------------
+   SUCCESS
+------------------------- */
+
+#success .screen-content {
+    justify-content: center;
+}
+
+#success h1 {
+    text-align: center;
+}
+
+#success .subtext {
+    text-align: center;
+}
+
+#success .glow-result,
+#success .result-info {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* -------------------------
+   ERROR
+------------------------- */
+
+#error .screen-content {
+    justify-content: center;
+}
+
+#error h2 {
+    text-align: center;
+}
+
+#error .subtext {
+    text-align: center;
+}
+
+#error .error-card {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* -------------------------
+   LEARNING
+------------------------- */
+
+#learning .learning-card {
+    width: 100%;
+    max-width: 700px;
+}
+
+#learning .nav-buttons {
+    justify-content: flex-end;
+}
+
+/* -------------------------
+   BUTTON CONSISTENCY
+------------------------- */
+
+.main-btn,
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* -------------------------
+   CARD ALIGNMENT
+------------------------- */
+
+.process-box,
+.tutorial-item,
+.mission-card,
+.learning-card,
+.dna-slot,
+.gene-btn,
+.edit-flow > div {
+    box-sizing: border-box;
+}
+
+/* -------------------------
+   HEADER ALIGNMENT
+------------------------- */
+
+.header {
+    left: 7%;
+    right: 7%;
+    top: 32px;
+    align-items: center;
+}
+
+.header span {
+    line-height: 1;
+}
+
+/* -------------------------
+   MOBILE
+------------------------- */
+
+@media (max-width: 700px) {
+
+    .screen-content {
+        width: 88%;
+        padding-top: 90px;
+    }
+
+    h1 {
+        font-size: 42px;
+    }
+
+    h2 {
+        font-size: 38px;
+    }
+
+    .process-row {
+        transform: none;
+        flex-wrap: wrap;
+    }
+
+    .process-box {
+        width: 105px;
+    }
+
+    #welcome .bottom-btn,
+    #mission .bottom-btn,
+    #puzzle > .screen-content > .main-btn,
+    #crispr > .screen-content > .main-btn {
+        margin-left: auto;
+        margin-right: 0;
+    }
+
+    .nav-buttons {
+        flex-wrap: wrap;
+    }
+}
